@@ -1,111 +1,165 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14212b"><meta name="description" content="SITE CAM 工程現場拍照與施工紀錄">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg">
-<title>SITE CAM｜工程智慧相機</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14212b">
+<meta name="description" content="SITE CAM 工程現場管理與私人影像紀錄">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SITE CAM">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>SITE CAM｜工程現場管理</title>
 <style>
-:root{color-scheme:dark;--bg:#0e171f;--panel:#172631;--line:#304552;--txt:#eff6f7;--muted:#a7b9c3;--accent:#59d3b5;--danger:#e18b8b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}header{padding:20px 18px;background:#14212b;border-bottom:1px solid var(--line)}header b{font-size:24px;letter-spacing:2px}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
-main{width:min(850px,100%);margin:auto;padding:14px;display:grid;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
-label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0d1820;color:var(--txt);font:inherit}textarea{min-height:70px}
-button,.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:0;border-radius:10px;background:var(--accent);color:#08231c;font-weight:750;font-size:14px;cursor:pointer}button.alt,.filebtn.alt{background:#334955;color:var(--txt)}button.danger{background:#59363c;color:#ffe9e9}button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.6}.hint{margin:9px 0 0}
-.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.preview figure{margin:0;position:relative}.preview img{width:100%;height:115px;object-fit:cover;border-radius:9px}.preview button{position:absolute;right:4px;top:4px;min-height:28px;padding:4px 7px}
-#records{display:grid;gap:10px}.record{border:1px solid var(--line);border-radius:12px;padding:12px}.record .meta{color:var(--muted);font-size:12px;line-height:1.65;white-space:pre-wrap}.recordphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.recordphotos img{width:100%;height:105px;object-fit:cover;border-radius:8px}
-.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.toolbar button{min-height:36px;padding:7px 10px}.toolbar button.active{outline:2px solid white}#editCanvas{width:100%;background:#081018;border-radius:10px;touch-action:none}
-.status{padding:9px 11px;border-radius:9px;background:#102b29;color:#a9f1df;font-size:13px}.status.warn{background:#33291b;color:#f4d49b}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-@media(min-width:650px){main{padding:22px}.card{padding:20px}.preview img{height:140px}}
-@media print{body{background:white;color:#111;font:12px Arial}.no-print,header .tagline{display:none!important}main{width:100%;padding:0;display:block}.card{background:white;color:#111;border:0;padding:0;margin-bottom:14px}.record{break-inside:avoid;border:1px solid #bbb}.record .meta{color:#333}.recordphotos img{height:130px;object-fit:contain}.print-title{display:block!important}}
-.print-title{display:none}
-</style></head>
+:root{color-scheme:dark;--bg:#0d1720;--panel:#172630;--panel2:#1d303c;--line:#344b58;--txt:#eef5f6;--muted:#a5b7c1;--accent:#61d5b8;--danger:#e38a8a;--blue:#8cc7ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+header{padding:18px;background:#14212b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{font-weight:900;font-size:24px;letter-spacing:2px}.tagline{margin:4px 0 0;color:var(--muted);font-size:12px}
+main{width:min(920px,100%);margin:auto;padding:13px;display:grid;gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 6px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#0c1821;color:var(--txt);font:inherit;min-height:43px}textarea{min-height:70px;resize:vertical}
+button,.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:0;border-radius:10px;background:var(--accent);color:#07251e;font-weight:800;font-size:14px;cursor:pointer}button.alt,.filebtn.alt{background:#344c59;color:var(--txt)}button.danger{background:#59383d;color:#ffe8e8}button:disabled{opacity:.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hint,.muted{font-size:12px;line-height:1.6;color:var(--muted)}.hint{margin:8px 0 0}
+.status{padding:10px 12px;border-radius:9px;background:#12312b;color:#b9f4e2;font-size:13px;line-height:1.5}.status.warn{background:#332a1d;color:#f3d6a1}.status.bad{background:#382326;color:#ffc3c3}
+.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.preview figure{margin:0;min-width:0}.preview img{width:100%;height:112px;object-fit:cover;border-radius:9px;background:#081018}.preview figcaption{font-size:10px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}.preview button{width:100%;min-height:33px;margin-top:5px;padding:5px}
+#records{display:grid;gap:10px}.record{border:1px solid var(--line);border-radius:12px;padding:12px}.record .meta{color:var(--muted);font-size:12px;line-height:1.65;white-space:pre-wrap}.recordphotos{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}.photo-card img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:#081018}.photo-meta{font-size:10px;line-height:1.5;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.toolbar button{min-height:36px;padding:7px 10px}.toolbar button.active{outline:2px solid white}#editCanvas{display:block;width:100%;max-height:68vh;object-fit:contain;background:#050b10;border-radius:10px;touch-action:none}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--blue);font-size:11px;margin-right:5px}
+.section-note{background:var(--panel2);border-radius:10px;padding:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+footer{text-align:center;padding:8px 18px 26px;color:var(--muted);font-size:11px}
+#printReport{display:none}
+@media(min-width:660px){main{padding:22px}.card{padding:20px}.recordphotos{grid-template-columns:repeat(3,1fr)}.preview img{height:140px}}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}header{position:static}}
+@media print{@page{size:A4;margin:12mm}body{background:white!important;color:#111!important;font:11pt Arial,"Noto Sans TC",sans-serif}body>*:not(#printReport){display:none!important}#printReport{display:block!important;color:#111!important;background:white!important}#printReport h1{font-size:21pt;margin:0 0 6mm}#printReport h2{font-size:13pt;margin:0 0 2mm}#printReport .report-head{border-bottom:2px solid #333;margin-bottom:5mm;padding-bottom:3mm}#printReport .report-item{border:1px solid #bbb;border-radius:3mm;padding:4mm;margin:0 0 4mm;break-inside:avoid}#printReport .report-meta{font-size:9pt;line-height:1.55;white-space:pre-wrap;color:#333}#printReport .report-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:3mm;margin-top:3mm}#printReport img{width:100%;max-height:78mm;object-fit:contain}}
+</style>
+</head>
 <body>
-<header><b>SITE CAM</b><p class="tagline">工程智慧相機・現場影像與施工紀錄</p></header>
+<header><div class="brand">SITE CAM</div><p class="tagline">ENGINEERING SITE MANAGEMENT · 工程現場管理／私人影像</p></header>
 <main>
-<section class="card no-print">
-<h2>工程案件</h2>
-<div class="grid2"><div><label for="project">工程名稱</label><input id="project" list="projectList" placeholder="選擇或輸入工程名稱"><datalist id="projectList"></datalist></div><div><label for="category">案件分類</label><select id="category"><option>施工紀錄</option><option>施工前</option><option>施工中</option><option>施工完成</option><option>品質查驗</option><option>缺失改善</option><option>材料進場</option><option>安全巡檢</option><option>其他</option></select></div></div>
-<label for="location">施工位置／樓層</label><input id="location" placeholder="例如：6F－B戶浴室">
-<label for="note">現場備註</label><textarea id="note" placeholder="施工狀況、尺寸、待改善事項…"></textarea>
-<label for="photos">現場照片（可選多張）</label><input id="photos" type="file" accept="image/*" capture="environment" multiple>
-<div id="preview" class="preview"></div>
-<div class="actions"><button id="gps" class="alt">取得 GPS 位置</button><button id="save">儲存現場紀錄</button></div>
-<div id="gpsStatus" class="hint">GPS 需允許定位權限，並在 HTTPS 網站使用。</div>
-</section>
-
-<section class="card no-print">
-<h2>雲端備份／跨裝置同步</h2>
-<div id="cloudStatus" class="status warn">尚未設定雲端服務。先在 Supabase 建立免費專案，再填入連線資訊。</div>
-<label for="cloudEmail">登入 Email（跨裝置請使用同一個 Email）</label><input id="cloudEmail" type="email" placeholder="name@example.com">
-<label for="sbUrl">Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxxxxxx.supabase.co">
-<label for="sbKey">Supabase anon / publishable key</label><input id="sbKey" placeholder="公開 anon key（不要填 service_role secret）">
-<div class="actions"><button id="cloudSave" class="alt">儲存連線設定</button><button id="cloudLogin">寄送 Email 登入連結</button><button id="cloudUpload">上傳／同步備份</button><button id="cloudDownload" class="alt">下載雲端資料</button></div>
-<p class="hint">雲端功能需要你自己的 Supabase 專案與資料表。使用 Email Magic Link 登入；在每台裝置使用同一個 Email，即可存取同一帳號的雲端紀錄。</p>
-</section>
-
-<section class="card no-print">
-<h2>備份與施工日報</h2>
-<div class="grid2"><div><label for="reportDate">日報日期</label><input id="reportDate" type="date"></div><div><label for="filterProject">工程篩選</label><select id="filterProject"><option value="">全部工程</option></select></div></div>
-<div class="actions"><button id="pdf">產生 PDF 施工日報</button><button id="export" class="alt">匯出 JSON 備份</button><label class="filebtn alt" for="import" style="margin:0">匯入 JSON</label><input id="import" type="file" accept="application/json" hidden></div>
-<p class="hint">PDF 會開啟列印畫面，選擇「另存為 PDF」。</p>
-</section>
-
 <section class="card">
-<h2 class="print-title">SITE CAM｜施工現場日報</h2><h2 class="no-print">現場紀錄清單</h2>
-<div id="records"><p class="muted">目前尚無紀錄。</p></div>
+<h2>工程案件與現場紀錄</h2>
+<div class="grid2">
+<div><label for="projectSelect">工程案件</label><select id="projectSelect"><option value="">選擇工程案件</option><option value="__new">＋新增工程案件</option></select></div>
+<div id="newProjectWrap" hidden><label for="projectNew">新工程名稱</label><input id="projectNew" placeholder="輸入工程名稱"></div>
+<div><label for="stage">工程階段</label><select id="stage"><option>施工前</option><option selected>施工中</option><option>施工完成</option><option>驗收</option><option>保固維修</option></select></div>
+<div><label for="category">紀錄分類</label><select id="category"><option>施工紀錄</option><option>品質查驗</option><option>缺失改善</option><option>材料進場</option><option>安全巡檢</option><option>進度回報</option><option>施工前現況</option><option>完工照片</option><option>會勘紀錄</option><option>其他</option></select></div>
+<div><label for="position">施工樓層／區域</label><select id="position"><option>地下室</option><option>屋頂</option><option>1F</option><option>2F</option><option>3F</option><option>4F</option><option>5F</option><option>6F</option><option>7F</option><option>8F</option><option>9F</option><option>10F</option><option>公共區域</option><option>機房</option><option>外牆</option><option>其他／自訂</option></select></div>
+<div><label for="room">細部位置</label><select id="room"><option>客廳</option><option>主臥室</option><option>次臥室</option><option>浴室</option><option>廚房</option><option>陽台</option><option>走道</option><option>梯廳</option><option>管道間</option><option>機電室</option><option>外牆立面</option><option>其他</option></select></div>
+<div><label for="trade">施工工項</label><select id="trade"><option>防水工程</option><option>泥作工程</option><option>磁磚工程</option><option>混凝土工程</option><option>模板工程</option><option>鋼筋工程</option><option>水電工程</option><option>消防工程</option><option>空調工程</option><option>油漆工程</option><option>門窗工程</option><option>裝修工程</option><option>設備安裝</option><option>材料進場</option><option>安全衛生</option><option>其他工項</option></select></div>
+<div><label for="result">現場狀況</label><select id="result"><option>施工正常</option><option>依圖施工完成</option><option>待監造確認</option><option>待材料檢驗</option><option>尺寸需複核</option><option>表面不平整</option><option>發現滲漏水</option><option>需補強修補</option><option>有施工缺失</option><option>待改善複查</option><option>複查合格</option><option>暫停施工</option><option>其他狀況</option></select></div>
+</div>
+<label for="description">常用敘述（選單，減少打字）</label>
+<select id="description"><option value="">不加入額外敘述</option><option>現場施工狀況正常，依核定圖說施作。</option><option>施工前完成現況確認及尺寸檢查。</option><option>材料已進場，待辦理品質及數量查驗。</option><option>施工面已清潔完成，具備後續施工條件。</option><option>施工完成，待監造／業主查驗。</option><option>發現缺失，已標示位置並通知改善。</option><option>缺失改善完成，待安排複查。</option><option>現場有積水或滲漏情形，需追蹤處理。</option><option>施工範圍及周邊已完成清潔整理。</option><option>依現場指示調整施工順序。</option></select>
+<label for="note">補充說明（選填）</label><textarea id="note" placeholder="特殊尺寸、數量或例外情況才需要輸入…"></textarea>
+<label for="photos">現場照片（可多張）</label><input id="photos" type="file" accept="image/*" capture="environment" multiple>
+<div id="preview" class="preview"></div>
+<div class="actions"><button id="gps" class="alt">取得目前 GPS</button><button id="save">儲存現場紀錄</button></div>
+<div id="gpsStatus" class="hint">照片會讀取可用的 EXIF 拍攝時間及 GPS；也可使用裝置定位。</div>
 </section>
+
+<section class="card no-print">
+<h2>私人雲端與跨裝置同步</h2>
+<div id="cloudStatus" class="status warn">尚未設定私人雲端。請建立 Supabase 專案並執行 SUPABASE_SETUP.sql。</div>
+<label for="cloudEmail">登入 Email（所有裝置使用同一個 Email）</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="name@example.com">
+<label for="sbUrl">Supabase Project URL</label><input id="sbUrl" placeholder="https://你的專案.supabase.co">
+<label for="sbKey">Supabase anon／publishable key</label><input id="sbKey" placeholder="只填公開 anon／publishable key，勿填 service_role">
+<div class="actions"><button id="cloudSave" class="alt">儲存雲端設定</button><button id="cloudLogin">寄送 Email 登入連結</button><button id="cloudSync">上傳並同步</button><button id="cloudDownload" class="alt">下載雲端資料</button></div>
+<div class="section-note" style="margin-top:12px"><b>照片隱私：</b>照片存放在 Supabase 私有 Bucket「sitecam-private」，不使用公開圖片網址。每張照片透過使用者登入及資料夾權限控管，畫面只取得短效簽署網址。GitHub 只放程式碼，不放現場照片。</div>
+<p class="hint">需先在 Supabase 建立專案、執行 JAY 儲存庫內的 SUPABASE_SETUP.sql，並設定 Email Redirect URL。未完成雲端設定前，照片與紀錄只存在目前裝置。</p>
+</section>
+
+<section class="card no-print">
+<h2>施工日報與備份</h2>
+<div class="grid2"><div><label for="reportDate">日報日期</label><input id="reportDate" type="date"></div><div><label for="filterProject">工程案件篩選</label><select id="filterProject"><option value="">全部工程</option></select></div></div>
+<div class="actions"><button id="pdf">產生 PDF 施工日報</button><button id="export" class="alt">匯出本機備份</button><label class="filebtn alt" for="import" style="margin:0">匯入備份</label><input id="import" type="file" accept="application/json" hidden></div>
+<p class="hint">列印畫面選擇「另存為 PDF」。</p>
+</section>
+
+<section class="card no-print"><h2>現場紀錄列表</h2><div id="records"><p class="muted">目前尚無紀錄。</p></div></section>
+<section id="printReport"></section>
 </main>
+<footer>SITE CAM V3 · 私人影像管理 · 加入主畫面後以獨立 APP 視窗開啟</footer>
+
+<div id="editor" hidden class="no-print" style="position:fixed;inset:0;z-index:30;background:#071018;padding:12px;overflow:auto">
+<div style="max-width:900px;margin:auto"><div class="actions"><button id="closeEditor" class="alt">取消</button><button id="savePhoto">套用照片標註</button></div>
+<div class="toolbar"><button data-tool="pen" class="active">畫線</button><button data-tool="arrow">箭頭</button><button data-tool="text">文字</button><button id="undoPhoto" class="alt">還原原圖</button><input id="ink" type="color" value="#ff3b30" style="width:54px;padding:3px"></div>
+<p class="hint">用手指在照片上畫線或拖曳箭頭；選「文字」後點照片位置輸入文字。</p><canvas id="editCanvas"></canvas></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="editor" hidden class="no-print" style="position:fixed;inset:0;z-index:20;background:#071018;padding:12px;overflow:auto">
-<div style="max-width:850px;margin:auto"><div class="actions"><button class="alt" onclick="closeEditor()">取消</button><button id="savePhoto">套用標註</button></div><div class="toolbar"><button data-tool="pen" class="active">畫線</button><button data-tool="arrow">箭頭</button><button data-tool="text">文字</button><input id="ink" type="color" value="#ff3b30" style="width:54px;padding:3px"></div><canvas id="editCanvas"></canvas><div class="actions"><button id="undoPhoto" class="alt">還原原圖</button></div></div></div>
 <script>
-const $=id=>document.getElementById(id), KEY='sitecam_records_v1', PROJECTS='sitecam_projects_v1', CLOUD='sitecam_supabase_v1';
-let selectedPhotos=[],gps=null,supabase=null,cloudUser=null,editIndex=-1,editImage=null,editTool='pen',editCtx=null,editBase=null;
-const today=()=>new Date().toISOString().slice(0,10);
-$('reportDate').value=today();
-function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
-function write(rows){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){alert('裝置儲存空間不足。請減少照片數量或匯出備份。');return false}}
-function projects(){try{return JSON.parse(localStorage.getItem(PROJECTS)||'[]')}catch{return []}}
-function refreshProjects(){const p=projects();$('projectList').innerHTML=p.map(x=>'<option value="'+esc(x)+'"></option>').join('');$('filterProject').innerHTML='<option value="">全部工程</option>'+p.map(x=>'<option>'+esc(x)+'</option>').join('')}
+const $=id=>document.getElementById(id);
+const KEY='sitecam_records_v3',PROJECTS='sitecam_projects_v3',CLOUD='sitecam_supabase_v3',BUCKET='sitecam-private';
+let selectedPhotos=[],gps=null,supabase=null,cloudUser=null,editPhotoIndex=-1,editTool='pen',editCtx=null,editBase=null,drawing=false,startPoint=null;
+const today=()=>new Date().toISOString().slice(0,10);$('reportDate').value=today();
+function makeId(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function read(){try{const v=localStorage.getItem(KEY)||localStorage.getItem('sitecam_records_v1')||'[]';return JSON.parse(v)}catch{return []}}
+function write(rows){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){alert('本機儲存空間不足，請先匯出備份或減少照片數量。');return false}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addProject(p){if(!p)return;const a=projects();if(!a.includes(p)){a.push(p);localStorage.setItem(PROJECTS,JSON.stringify(a))}refreshProjects()}
-function shrink(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const scale=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.78))};img.onerror=()=>reject(Error('照片讀取失敗'));img.src=url})}
-$('photos').addEventListener('change',async e=>{selectedPhotos=[];$('preview').innerHTML='';for(const f of [...e.target.files]){try{selectedPhotos.push(await shrink(f))}catch(err){alert(err.message)}}showPreview()});
-function showPreview(){ $('preview').innerHTML='';selectedPhotos.forEach((src,i)=>{const fig=document.createElement('figure'),im=document.createElement('img'),btn=document.createElement('button');im.src=src;im.alt='待儲存照片';btn.textContent='標註';btn.onclick=()=>openEditor(i);fig.append(im,btn);$('preview').append(fig)})}
-$('gps').onclick=()=>{if(!navigator.geolocation){$('gpsStatus').textContent='此裝置不支援定位。';return}$('gpsStatus').textContent='正在取得定位…';navigator.geolocation.getCurrentPosition(pos=>{gps={latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracy:Math.round(pos.coords.accuracy)};$('gpsStatus').textContent='定位成功：'+gps.latitude.toFixed(6)+', '+gps.longitude.toFixed(6)+'（誤差約 '+gps.accuracy+' 公尺）'},err=>{$('gpsStatus').textContent='定位失敗：'+({1:'未允許定位權限',2:'無法取得位置',3:'定位逾時'}[err.code]||err.message)}, {enableHighAccuracy:true,timeout:15000,maximumAge:0})};
-$('save').onclick=()=>{const project=$('project').value.trim();if(!project&&!selectedPhotos.length){alert('請輸入工程名稱或選擇照片');return}const rows=read();rows.push({id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36),createdAt:new Date().toISOString(),project,category:$('category').value,location:$('location').value.trim(),note:$('note').value.trim(),gps,photos:selectedPhotos});if(!write(rows))return;addProject(project);['project','location','note','photos'].forEach(id=>$(id).value='');selectedPhotos=[];gps=null;$('gpsStatus').textContent='GPS 尚未取得';showPreview();render();alert('現場紀錄已儲存。')};
-
-function render(){refreshProjects();const filter=$('filterProject').value,rows=read().filter(r=>!filter||r.project===filter).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));$('records').innerHTML='';if(!rows.length){$('records').innerHTML='<p class="muted">目前尚無符合條件的紀錄。</p>';return}for(const r of rows){const box=document.createElement('article');box.className='record';const title=document.createElement('h3');title.textContent=(r.project||'未命名工程')+'｜'+(r.category||'施工紀錄');const meta=document.createElement('div');meta.className='meta';const dt=r.createdAt?new Date(r.createdAt).toLocaleString('zh-TW'):'時間未記錄';const gpsText=r.gps?'GPS：'+r.gps.latitude+', '+r.gps.longitude+'（±'+r.gps.accuracy+'m）':'GPS：未記錄';meta.textContent=[dt,r.location,r.note,gpsText].filter(Boolean).join('\n');box.append(title,meta);if(r.photos?.length){const grid=document.createElement('div');grid.className='recordphotos';r.photos.forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='施工現場照片';grid.append(im)});box.append(grid)}const actions=document.createElement('div');actions.className='actions no-print';const del=document.createElement('button');del.className='danger';del.textContent='刪除';del.onclick=()=>{if(confirm('確定刪除這筆紀錄？')){write(read().filter(x=>x.id!==r.id));render()}};actions.append(del);box.append(actions);$('records').append(box)}}
-$('filterProject').onchange=render;
-
-function openEditor(index){editIndex=index;editImage=new Image();editImage.onload=()=>{const c=$('editCanvas');const scale=Math.min(1,1200/editImage.width);c.width=Math.round(editImage.width*scale);c.height=Math.round(editImage.height*scale);editCtx=c.getContext('2d');editCtx.drawImage(editImage,0,0,c.width,c.height);editBase=c.toDataURL('image/jpeg',.9);$('editor').hidden=false};editImage.src=selectedPhotos[index]}
-function closeEditor(){$('editor').hidden=true}
-function coords(e){const r=$('editCanvas').getBoundingClientRect();return {x:(e.clientX-r.left)*$('editCanvas').width/r.width,y:(e.clientY-r.top)*$('editCanvas').height/r.height}}
-let drawing=false,start=null;
-$('editCanvas').addEventListener('pointerdown',e=>{drawing=true;start=coords(e);$('editCanvas').setPointerCapture(e.pointerId);if(editTool==='pen'){editCtx.beginPath();editCtx.moveTo(start.x,start.y)}});
-$('editCanvas').addEventListener('pointermove',e=>{if(!drawing)return;const p=coords(e);if(editTool==='pen'){editCtx.strokeStyle=$('ink').value;editCtx.lineWidth=Math.max(3,$('editCanvas').width/300);editCtx.lineCap='round';editCtx.lineTo(p.x,p.y);editCtx.stroke()}});
-$('editCanvas').addEventListener('pointerup',e=>{if(!drawing)return;drawing=false;const end=coords(e);if(editTool==='arrow'){editCtx.strokeStyle=$('ink').value;editCtx.fillStyle=$('ink').value;editCtx.lineWidth=Math.max(4,$('editCanvas').width/220);const a=Math.atan2(end.y-start.y,end.x-start.x),head=18;editCtx.beginPath();editCtx.moveTo(start.x,start.y);editCtx.lineTo(end.x,end.y);editCtx.stroke();editCtx.beginPath();editCtx.moveTo(end.x,end.y);editCtx.lineTo(end.x-head*Math.cos(a-.5),end.y-head*Math.sin(a-.5));editCtx.lineTo(end.x-head*Math.cos(a+.5),end.y-head*Math.sin(a+.5));editCtx.closePath();editCtx.fill()}else if(editTool==='text'){const t=prompt('輸入照片標註文字');if(t){editCtx.font='bold '+Math.max(20,$('editCanvas').width/28)+'px sans-serif';editCtx.lineWidth=4;editCtx.strokeStyle='#111';editCtx.fillStyle=$('ink').value;editCtx.strokeText(t,end.x,end.y);editCtx.fillText(t,end.x,end.y)}}});
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{editTool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b))});
-$('undoPhoto').onclick=()=>{if(!editBase)return;const im=new Image();im.onload=()=>{editCtx.clearRect(0,0,$('editCanvas').width,$('editCanvas').height);editCtx.drawImage(im,0,0)};im.src=editBase};
-$('savePhoto').onclick=()=>{selectedPhotos[editIndex]=$('editCanvas').toDataURL('image/jpeg',.88);showPreview();closeEditor()};
-
-$('export').onclick=()=>download('site-cam-backup.json',JSON.stringify({records:read(),projects:projects()},null,2),'application/json');
-function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
-$('import').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text()),incoming=Array.isArray(d)?d:d.records;if(!Array.isArray(incoming))throw Error();const current=read(),ids=new Set(current.map(x=>x.id));if(write([...current,...incoming.filter(x=>x?.id&&!ids.has(x.id))])){(d.projects||[]).forEach(addProject);render();alert('備份匯入完成')}}catch{alert('備份檔格式不正確')}e.target.value=''};
-
-$('pdf').onclick=()=>{const day=$('reportDate').value,project=$('filterProject').value;const rows=read().filter(r=>(!day||r.createdAt?.slice(0,10)===day)&&(!project||r.project===project));if(!rows.length){alert('所選日期／工程沒有紀錄');return}const old=read();$('records').innerHTML='';const heading=document.createElement('div');heading.className='print-title';heading.innerHTML='<h1>SITE CAM 施工日報</h1><p>日期：'+esc(day||'全部')+'　工程：'+esc(project||'全部工程')+'　筆數：'+rows.length+'</p>'; $('records').append(heading);rows.sort((a,b)=>a.createdAt.localeCompare(b.createdAt)).forEach(r=>{const box=document.createElement('article');box.className='record';const h=document.createElement('h3');h.textContent=(r.project||'未命名工程')+'｜'+(r.category||'施工紀錄');const m=document.createElement('div');m.className='meta';m.textContent=[new Date(r.createdAt).toLocaleString('zh-TW'),r.location,r.note,r.gps?'GPS：'+r.gps.latitude+', '+r.gps.longitude:'GPS：未記錄'].join('\n');box.append(h,m);if(r.photos?.length){const g=document.createElement('div');g.className='recordphotos';r.photos.forEach(src=>{const im=document.createElement('img');im.src=src;g.append(im)});box.append(g)}$('records').append(box)});window.print();render()};
-window.onafterprint=render;
+function projectNames(){try{return JSON.parse(localStorage.getItem(PROJECTS)||'[]')}catch{return []}}
+function refreshProjectMenus(){const ps=projectNames(),sel=$('projectSelect'),cur=sel.value;sel.innerHTML='<option value="">選擇工程案件</option>'+ps.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join('')+'<option value="__new">＋新增工程案件</option>';if(ps.includes(cur))sel.value=cur;$('filterProject').innerHTML='<option value="">全部工程</option>'+ps.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join('')}
+function addProject(p){if(!p)return;const a=projectNames();if(!a.includes(p)){a.push(p);localStorage.setItem(PROJECTS,JSON.stringify(a))}refreshProjectMenus()}
+$('projectSelect').onchange=()=>{$('newProjectWrap').hidden=$('projectSelect').value!=='__new'};
+function currentProject(){return $('projectSelect').value==='__new'?$('projectNew').value.trim():$('projectSelect').value}
+function blobFromDataUrl(data){const parts=data.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/jpeg',bin=atob(parts[1]),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
+function dataUrlFromBlob(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
+function migratePhoto(p,i,rid){if(typeof p==='string')return {id:rid+'_photo_'+i,data:p,captured_at:null,time_source:'舊版紀錄',gps:null};return {...p,id:p.id||rid+'_photo_'+i}}
+function shrink(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const scale=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.84))};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('照片讀取失敗；請使用 JPG、PNG 或 WebP。'))};img.src=url})}
+async function photoMeta(file){let captured=null,timeSource='匯入時間',photoGps=null;try{if(window.exifr){const ex=await window.exifr.parse(file);if(ex?.DateTimeOriginal){const dt=new Date(ex.DateTimeOriginal);if(!isNaN(dt)){captured=dt.toISOString();timeSource='相機 EXIF 拍攝時間'}}try{const g=await window.exifr.gps(file);if(g&&Number.isFinite(g.latitude)&&Number.isFinite(g.longitude))photoGps={latitude:g.latitude,longitude:g.longitude,accuracy:null,source:'照片 EXIF GPS'}}catch(e){}}}catch(e){}if(!captured)captured=new Date(file.lastModified||Date.now()).toISOString();return {id:makeId(),captured_at:captured,time_source:timeSource,gps:photoGps}}
+$('photos').addEventListener('change',async e=>{selectedPhotos=[];$('preview').innerHTML='';for(const f of [...e.target.files]){try{selectedPhotos.push({...await photoMeta(f),data:await shrink(f)})}catch(err){alert(err.message)}}showPreview()});
+function showPreview(){$('preview').innerHTML='';selectedPhotos.forEach((p,i)=>{const fig=document.createElement('figure'),im=document.createElement('img'),cap=document.createElement('figcaption'),btn=document.createElement('button');im.src=p.data;im.alt='照片預覽';cap.textContent=(p.captured_at?new Date(p.captured_at).toLocaleString('zh-TW'):'拍攝時間未知')+' · '+(p.time_source||'');btn.textContent='畫線／箭頭／文字標註';btn.onclick=()=>openEditor(i);fig.append(im,cap,btn);$('preview').append(fig)})}
+function getLocation(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(Error('裝置不支援 GPS'));navigator.geolocation.getCurrentPosition(p=>resolve({latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:Math.round(p.coords.accuracy),source:'裝置 GPS'}),e=>reject(Error(({1:'尚未允許定位權限',2:'無法取得位置',3:'定位逾時'}[e.code]||e.message))),{enableHighAccuracy:true,timeout:15000,maximumAge:0})})}
+$('gps').onclick=async()=>{$('gpsStatus').textContent='正在取得 GPS…';try{gps=await getLocation();$('gpsStatus').textContent='GPS 成功：'+gps.latitude.toFixed(6)+', '+gps.longitude.toFixed(6)+'（約 ±'+gps.accuracy+'m）'}catch(e){gps=null;$('gpsStatus').textContent=e.message}};
+$('save').onclick=()=>{const project=currentProject();if(!project){alert('請先選擇或新增工程案件');return}if(!selectedPhotos.length&&!$('note').value.trim()&&!$('description').value){alert('請選擇照片或現場敘述');return}const id=makeId(),desc=$('description').value,note=[$('result').value,desc,$('note').value.trim()].filter(Boolean).join('；');const photos=selectedPhotos.map(p=>({...p,gps:p.gps||gps||null}));const row={id,created_at:new Date().toISOString(),project,stage:$('stage').value,category:$('category').value,position:$('position').value,room:$('room').value,trade:$('trade').value,condition_text:$('result').value,description:desc,note,gps,photos};const rows=read();rows.push(row);if(!write(rows))return;addProject(project);$('projectSelect').value=project;$('newProjectWrap').hidden=true;$('projectNew').value='';$('note').value='';$('description').value='';$('photos').value='';selectedPhotos=[];gps=null;$('gpsStatus').textContent='已儲存，可繼續新增下一筆';showPreview();render();alert('工程現場紀錄已儲存。')};
 
 function cloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD)||'{}')}catch{return {}}}
-function setCloudStatus(s,warn=false){$('cloudStatus').textContent=s;$('cloudStatus').className='status'+(warn?' warn':'')}
-function initCloud(){const c=cloudConfig();$('sbUrl').value=c.url||'';$('sbKey').value=c.key||'';if(c.url&&c.key&&window.supabase){supabase=window.supabase.createClient(c.url,c.key);setCloudStatus('雲端連線設定已載入。請啟用匿名帳號或登入後同步。')}else setCloudStatus('尚未設定雲端服務。',true)}
-$('cloudSave').onclick=()=>{const url=$('sbUrl').value.trim(),key=$('sbKey').value.trim();if(!url.startsWith('https://')||!key){alert('請輸入正確的 Supabase URL 與 anon/publishable key');return}localStorage.setItem(CLOUD,JSON.stringify({url,key}));initCloud()};
-$('cloudLogin').onclick=async()=>{if(!supabase){alert('請先填入並儲存 Supabase 連線設定');return}const email=$('cloudEmail').value.trim();if(!email){alert('請先輸入 Email');return}const {data,error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error){setCloudStatus('登入失敗：'+error.message,true);return}cloudUser=data.user;setCloudStatus('登入連結已寄出，請開啟 Email 完成登入。')};
-$('cloudUpload').onclick=async()=>{if(!supabase){alert('請先設定 Supabase');return}if(!cloudUser){const {data}=await supabase.auth.getUser();cloudUser=data.user}if(!cloudUser){alert('請先按「啟用匿名雲端帳號」');return}const rows=read().map(r=>({...r,user_id:cloudUser.id}));const {error}=await supabase.from('sitecam_records').upsert(rows,{onConflict:'id'});if(error){setCloudStatus('上傳失敗：'+error.message,true);return}setCloudStatus('已上傳 '+rows.length+' 筆紀錄至雲端。')};
-$('cloudDownload').onclick=async()=>{if(!supabase){alert('請先設定 Supabase');return}const {data:auth}=await supabase.auth.getUser();if(!auth.user){alert('請先啟用雲端帳號');return}const {data,error}=await supabase.from('sitecam_records').select('id,createdAt,project,category,location,note,gps,photos').eq('user_id',auth.user.id);if(error){setCloudStatus('下載失敗：'+error.message,true);return}const current=read(),map=new Map(current.map(x=>[x.id,x]));(data||[]).forEach(x=>map.set(x.id,x));if(write([...map.values()])){render();setCloudStatus('已合併下載 '+(data||[]).length+' 筆雲端紀錄。')}};
-initCloud();render();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+function setCloudStatus(t,kind='ok'){$('cloudStatus').textContent=t;$('cloudStatus').className='status'+(kind==='warn'?' warn':kind==='bad'?' bad':'')}
+async function initCloud(){const c=cloudConfig();$('sbUrl').value=c.url||'';$('sbKey').value=c.key||'';if(c.url&&c.key&&window.supabase){supabase=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data}=await supabase.auth.getSession();cloudUser=data.session?.user||null;setCloudStatus(cloudUser?'已登入私人雲端：'+(cloudUser.email||'帳號'):'雲端設定已載入，請使用 Email 登入。',cloudUser?'ok':'warn');supabase.auth.onAuthStateChange((event,session)=>{cloudUser=session?.user||null;setCloudStatus(cloudUser?'私人雲端已登入：'+(cloudUser.email||'帳號'):'尚未登入私人雲端。',cloudUser?'ok':'warn')})}else setCloudStatus('尚未設定 Supabase。', 'warn')}
+$('cloudSave').onclick=()=>{const url=$('sbUrl').value.trim().replace(/\/$/,''),key=$('sbKey').value.trim();if(!url.startsWith('https://')||!key){alert('請輸入 Supabase Project URL 與 anon／publishable key');return}localStorage.setItem(CLOUD,JSON.stringify({url,key}));initCloud()};
+$('cloudLogin').onclick=async()=>{if(!supabase){alert('請先儲存 Supabase 設定');return}const email=$('cloudEmail').value.trim();if(!email){alert('請輸入 Email');return}const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error){setCloudStatus('登入信件寄送失敗：'+error.message,'bad');return}setCloudStatus('登入連結已寄出。請開啟 Email，並在各裝置使用同一個 Email 登入。')};
+async function requireUser(){if(!supabase)throw Error('尚未設定 Supabase');const {data,error}=await supabase.auth.getUser();if(error)throw error;if(!data.user)throw Error('請先使用 Email 登入私人雲端');cloudUser=data.user;return cloudUser}
+async function uploadPhoto(userId,recordId,p){if(p.path&&!p.data)return p;if(!p.data)return p;const blob=blobFromDataUrl(p.data),path=userId+'/'+recordId+'/'+p.id+'.jpg';const {error}=await supabase.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'3600'});if(error)throw error;return {...p,path,storage_bucket:BUCKET,data:undefined}}
+function cloudRow(r,userId,photos){return {id:r.id,user_id:userId,"createdAt":r.created_at||r.createdAt||new Date().toISOString(),created_at:r.created_at||r.createdAt||new Date().toISOString(),project:r.project,stage:r.stage,category:r.category,position:r.position,room:r.room,trade:r.trade,condition_text:r.condition_text,description:r.description,location:[r.position,r.room].filter(Boolean).join('／')||r.location||'',note:r.note||'',gps:r.gps||null,photos:photos.map(p=>({id:p.id,path:p.path,captured_at:p.captured_at||null,time_source:p.time_source||'',gps:p.gps||null,annotated_at:p.annotated_at||null,storage_bucket:BUCKET})),updated_at:new Date().toISOString()}}
+$('cloudSync').onclick=async()=>{try{const user=await requireUser(),rows=read();if(!rows.length){setCloudStatus('本機沒有可上傳的現場紀錄。','warn');return}let completed=0;for(const r of rows){const photos=[];for(let i=0;i<(r.photos||[]).length;i++){const p=migratePhoto(r.photos[i],i,r.id);photos.push(await uploadPhoto(user.id,r.id,p))}r.photos=photos;const row=cloudRow(r,user.id,photos);const {error}=await supabase.from('sitecam_records').upsert(row,{onConflict:'id'});if(error)throw error;completed++}write(rows);setCloudStatus('私人雲端同步完成：'+completed+' 筆紀錄，照片已存入非公開 Bucket。');render()}catch(e){setCloudStatus('同步失敗：'+e.message,'bad')}};
+async function signedPhoto(p){if(p.data)return p.data;if(!p.path||!supabase)return '';const {data,error}=await supabase.storage.from(BUCKET).createSignedUrl(p.path,300);if(error)return '';return data.signedUrl}
+async function downloadCloud(){const user=await requireUser(),{data,error}=await supabase.from('sitecam_records').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;const local=read(),localMap=new Map(local.map(r=>[r.id,r]));const merged=new Map(localMap);for(const row of data||[]){const old=localMap.get(row.id),remotePhotos=(row.photos||[]).map((p,i)=>{const op=old?.photos?.find(x=>x.id===p.id);return {...p,data:op?.data||undefined}});merged.set(row.id,{...row,photos:remotePhotos,created_at:row.created_at||row.createdAt})}if(!write([...merged.values()]))throw Error('本機儲存空間不足，請先備份');(data||[]).forEach(r=>addProject(r.project));setCloudStatus('已下載並合併 '+(data||[]).length+' 筆雲端紀錄。');render()}
+$('cloudDownload').onclick=async()=>{try{await downloadCloud()}catch(e){setCloudStatus('下載失敗：'+e.message,'bad')}};
+async function render(){refreshProjectMenus();const filter=$('filterProject').value,rows=read().filter(r=>!filter||r.project===filter).sort((a,b)=>(b.created_at||b.createdAt||'').localeCompare(a.created_at||a.createdAt||''));$('records').innerHTML='';if(!rows.length){$('records').innerHTML='<p class="muted">目前尚無紀錄。</p>';return}for(const r of rows){const box=document.createElement('article');box.className='record';const title=document.createElement('h3');title.textContent=(r.project||'未命名工程')+'｜'+(r.category||'施工紀錄');const pills=document.createElement('div');pills.innerHTML='<span class="pill">'+esc(r.stage||'施工中')+'</span><span class="pill">'+esc(r.trade||'')+'</span>';const meta=document.createElement('div');meta.className='meta';const dt=r.created_at||r.createdAt;const g=r.gps?'GPS：'+r.gps.latitude+', '+r.gps.longitude+'（±'+(r.gps.accuracy??'?')+'m）':'GPS：未記錄';meta.textContent=[dt?new Date(dt).toLocaleString('zh-TW'):'時間未記錄',r.position||r.location,r.room,r.note,g].filter(Boolean).join('\n');box.append(title,pills,meta);if(r.photos?.length){const grid=document.createElement('div');grid.className='recordphotos';for(let i=0;i<r.photos.length;i++){const p=migratePhoto(r.photos[i],i,r.id),wrap=document.createElement('div'),im=document.createElement('img'),cap=document.createElement('div');wrap.className='photo-card';im.alt='私人現場照片';im.loading='lazy';im.src=await signedPhoto(p)||'';cap.className='photo-meta';cap.textContent=(p.captured_at?new Date(p.captured_at).toLocaleString('zh-TW'):'拍攝時間未記錄')+(p.gps?'\nGPS '+p.gps.latitude+', '+p.gps.longitude:'');wrap.append(im,cap);grid.append(wrap)}box.append(grid)}const del=document.createElement('button');del.className='danger no-print';del.textContent='刪除此筆（僅本機）';del.style.marginTop='10px';del.onclick=()=>{if(confirm('確定刪除本機這筆紀錄？雲端備份不會同步刪除。')){write(read().filter(x=>x.id!==r.id));render()}};box.append(del);$('records').append(box)}}
+$('filterProject').onchange=render;
+
+function openEditor(index){editPhotoIndex=index;const image=new Image();image.onload=()=>{const c=$('editCanvas'),scale=Math.min(1,1400/image.width);c.width=Math.round(image.width*scale);c.height=Math.round(image.height*scale);editCtx=c.getContext('2d');editCtx.drawImage(image,0,0,c.width,c.height);editBase=c.toDataURL('image/jpeg',.92);$('editor').hidden=false};image.src=selectedPhotos[index].data}
+function closeEditor(){$('editor').hidden=true;drawing=false}
+$('closeEditor').onclick=closeEditor;
+function point(e){const r=$('editCanvas').getBoundingClientRect();return {x:(e.clientX-r.left)*$('editCanvas').width/r.width,y:(e.clientY-r.top)*$('editCanvas').height/r.height}}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{editTool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b))});
+$('editCanvas').addEventListener('pointerdown',e=>{if($('editor').hidden)return;drawing=true;startPoint=point(e);$('editCanvas').setPointerCapture(e.pointerId);if(editTool==='pen'){editCtx.beginPath();editCtx.moveTo(startPoint.x,startPoint.y)}});
+$('editCanvas').addEventListener('pointermove',e=>{if(!drawing||editTool!=='pen')return;const p=point(e);editCtx.strokeStyle=$('ink').value;editCtx.lineWidth=Math.max(3,$('editCanvas').width/260);editCtx.lineCap='round';editCtx.lineJoin='round';editCtx.lineTo(p.x,p.y);editCtx.stroke()});
+$('editCanvas').addEventListener('pointerup',e=>{if(!drawing)return;drawing=false;const end=point(e);if(editTool==='arrow'){const a=Math.atan2(end.y-startPoint.y,end.x-startPoint.x),head=22;editCtx.strokeStyle=$('ink').value;editCtx.fillStyle=$('ink').value;editCtx.lineWidth=Math.max(4,$('editCanvas').width/220);editCtx.beginPath();editCtx.moveTo(startPoint.x,startPoint.y);editCtx.lineTo(end.x,end.y);editCtx.stroke();editCtx.beginPath();editCtx.moveTo(end.x,end.y);editCtx.lineTo(end.x-head*Math.cos(a-.55),end.y-head*Math.sin(a-.55));editCtx.lineTo(end.x-head*Math.cos(a+.55),end.y-head*Math.sin(a+.55));editCtx.closePath();editCtx.fill()}else if(editTool==='text'){const t=prompt('輸入照片標註文字');if(t){const size=Math.max(20,$('editCanvas').width/28);editCtx.font='bold '+size+'px sans-serif';editCtx.lineWidth=4;editCtx.strokeStyle='#111';editCtx.fillStyle=$('ink').value;editCtx.strokeText(t,end.x,end.y);editCtx.fillText(t,end.x,end.y)}}});
+$('undoPhoto').onclick=()=>{if(!editBase)return;const im=new Image();im.onload=()=>{editCtx.clearRect(0,0,$('editCanvas').width,$('editCanvas').height);editCtx.drawImage(im,0,0)};im.src=editBase};
+$('savePhoto').onclick=()=>{if(editPhotoIndex<0)return;selectedPhotos[editPhotoIndex].data=$('editCanvas').toDataURL('image/jpeg',.9);selectedPhotos[editPhotoIndex].annotated_at=new Date().toISOString();showPreview();closeEditor()};
+
+$('export').onclick=()=>download('SITE-CAM-backup.json',JSON.stringify({version:3,projects:projectNames(),records:read()},null,2),'application/json');
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+$('import').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text()),incoming=Array.isArray(d)?d:d.records;if(!Array.isArray(incoming))throw Error();const map=new Map(read().map(r=>[r.id,r]));incoming.forEach(r=>{if(r?.id)map.set(r.id,r)});if(write([...map.values()])){(d.projects||[]).forEach(addProject);render();alert('備份匯入完成。')} }catch(e){alert('備份檔格式不正確。')}e.target.value=''};
+
+async function makePdf(){const day=$('reportDate').value,project=$('filterProject').value,rows=read().filter(r=>(!day||(r.created_at||r.createdAt||'').slice(0,10)===day)&&(!project||r.project===project)).sort((a,b)=>(a.created_at||a.createdAt||'').localeCompare(b.created_at||b.createdAt||''));if(!rows.length){alert('所選日期／工程沒有紀錄');return}const root=$('printReport');root.innerHTML='';const head=document.createElement('div');head.className='report-head';head.innerHTML='<h1>SITE CAM｜施工日報</h1><div>日期：'+esc(day||'全部')+'　工程：'+esc(project||'全部工程')+'　筆數：'+rows.length+'</div><div>列印時間：'+new Date().toLocaleString('zh-TW')+'</div>';root.append(head);for(const r of rows){const item=document.createElement('section');item.className='report-item';const h=document.createElement('h2');h.textContent=(r.project||'未命名工程')+'｜'+(r.category||'施工紀錄');const m=document.createElement('div');m.className='report-meta';m.textContent=[new Date(r.created_at||r.createdAt).toLocaleString('zh-TW'),r.stage,r.trade,r.position||r.location,r.room,r.note,r.gps?'GPS：'+r.gps.latitude+', '+r.gps.longitude:'GPS：未記錄'].filter(Boolean).join('\n');item.append(h,m);if(r.photos?.length){const g=document.createElement('div');g.className='report-photos';for(let i=0;i<r.photos.length;i++){const p=migratePhoto(r.photos[i],i,r.id),im=document.createElement('img');im.src=await signedPhoto(p);g.append(im)}item.append(g)}root.append(item)}await Promise.all([...root.querySelectorAll('img')].map(im=>im.complete?Promise.resolve():new Promise(resolve=>{im.onload=resolve;im.onerror=resolve;setTimeout(resolve,5000)})));window.print()}
+$('pdf').onclick=makePdf;window.onafterprint=()=>{$('printReport').innerHTML=''};
+
+$('cloudSave').onclick=()=>{const url=$('sbUrl').value.trim().replace(/\/$/,''),key=$('sbKey').value.trim();if(!url.startsWith('https://')||!key){alert('請輸入 Supabase Project URL 與 anon／publishable key');return}localStorage.setItem(CLOUD,JSON.stringify({url,key}));initCloud()};
+$('cloudLogin').onclick=async()=>{try{if(!supabase)throw Error('請先儲存 Supabase 設定');const email=$('cloudEmail').value.trim();if(!email)throw Error('請先輸入 Email');const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)throw error;setCloudStatus('登入連結已寄出。請開啟 Email 完成登入；其他裝置請使用同一個 Email。')}catch(e){setCloudStatus('登入失敗：'+e.message,'bad')}};
+async function requireUser(){if(!supabase)throw Error('尚未設定 Supabase');const {data,error}=await supabase.auth.getUser();if(error)throw error;if(!data.user)throw Error('請先使用 Email 登入私人雲端');cloudUser=data.user;return cloudUser}
+async function storePrivatePhoto(userId,recordId,p){if(p.path&&!p.data)return p;if(!p.data)return p;const path=userId+'/'+recordId+'/'+p.id+'.jpg',blob=blobFromDataUrl(p.data),{error}=await supabase.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'3600'});if(error)throw error;return {...p,path,bucket:BUCKET}}
+function dbRow(r,userId,photos){const stamp=r.created_at||r.createdAt||new Date().toISOString();return {id:r.id,user_id:userId,createdAt:stamp,created_at:stamp,project:r.project,stage:r.stage||'',category:r.category||'',position:r.position||'',room:r.room||'',trade:r.trade||'',condition_text:r.condition_text||'',description:r.description||'',location:[r.position,r.room].filter(Boolean).join('／')||r.location||'',note:r.note||'',gps:r.gps||null,photos:photos.map(p=>({id:p.id,path:p.path||null,captured_at:p.captured_at||null,time_source:p.time_source||'',gps:p.gps||null,annotated_at:p.annotated_at||null,bucket:BUCKET})),updated_at:new Date().toISOString()}}
+$('cloudSync').onclick=async()=>{try{const user=await requireUser(),rows=read();if(!rows.length)throw Error('本機目前沒有紀錄');let n=0;for(const r of rows){const photos=[];for(let i=0;i<(r.photos||[]).length;i++)photos.push(await storePrivatePhoto(user.id,r.id,migratePhoto(r.photos[i],i,r.id)));r.photos=photos;const {error}=await supabase.from('sitecam_records').upsert(dbRow(r,user.id,photos),{onConflict:'id'});if(error)throw error;n++}write(rows);setCloudStatus('私人雲端同步完成：'+n+' 筆紀錄；照片已上傳至非公開 Bucket。');render()}catch(e){setCloudStatus('同步失敗：'+e.message,'bad')}};
+async function makeSignedUrl(p){if(p.data)return p.data;if(!p.path||!supabase)return '';const {data,error}=await supabase.storage.from(BUCKET).createSignedUrl(p.path,300);if(error)return '';return data.signedUrl}
+$('cloudDownload').onclick=async()=>{try{const user=await requireUser(),{data,error}=await supabase.from('sitecam_records').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;const old=read(),oldMap=new Map(old.map(r=>[r.id,r])),map=new Map(oldMap);for(const r of data||[]){const prior=oldMap.get(r.id),photos=(r.photos||[]).map(p=>({...p,data:prior?.photos?.find(x=>x.id===p.id)?.data||undefined}));map.set(r.id,{...r,photos,created_at:r.created_at||r.createdAt})}if(!write([...map.values()]))throw Error('本機空間不足');(data||[]).forEach(r=>addProject(r.project));setCloudStatus('已下載並合併 '+(data||[]).length+' 筆雲端紀錄。');render()}catch(e){setCloudStatus('下載失敗：'+e.message,'bad')}};
+
+function initAuth(){const c=JSON.parse(localStorage.getItem(CLOUD)||'{}');$('sbUrl').value=c.url||'';$('sbKey').value=c.key||'';if(!c.url||!c.key||!window.supabase){setCloudStatus('尚未設定 Supabase。','warn');return}supabase=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});supabase.auth.getSession().then(({data})=>{cloudUser=data.session?.user||null;setCloudStatus(cloudUser?'已登入私人雲端：'+(cloudUser.email||'帳號'):'設定已載入，請使用 Email 登入。',cloudUser?'ok':'warn');if(cloudUser)render()});supabase.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;setCloudStatus(cloudUser?'私人雲端已登入：'+(cloudUser.email||'帳號'):'尚未登入私人雲端。',cloudUser?'ok':'warn')})}
+$('filterProject').onchange=render;
+initAuth();refreshProjectMenus();render();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-</body></html>
+</body>
+</html>
