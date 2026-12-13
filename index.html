@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14212b">
+<meta name="description" content="SITE CAM 工程智慧相機：現場拍照與施工紀錄">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>SITE CAM｜工程智慧相機</title>
+<style>
+:root{color-scheme:dark;--bg:#0e171f;--panel:#172631;--line:#304552;--txt:#eff6f7;--muted:#a7b9c3;--accent:#59d3b5;--danger:#e18b8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+header{padding:22px 18px 18px;background:#14212b;border-bottom:1px solid var(--line)}header .brand{font-size:24px;font-weight:800;letter-spacing:2px}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+main{width:min(760px,100%);margin:auto;padding:14px;display:grid;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:17px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:11px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1820;color:var(--txt);font:inherit}textarea{min-height:76px;resize:vertical}
+button,.file-label{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:#08231c;font-weight:750;font-size:14px;cursor:pointer}
+button.alt,.file-label.alt{background:#334955;color:var(--txt)}button.del{background:#59363c;color:#ffe9e9}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.preview-grid img{width:100%;height:110px;object-fit:cover;border-radius:9px;background:#091016}
+#records{display:grid;gap:10px}.record{border:1px solid var(--line);border-radius:12px;padding:12px}.record h3{margin:0 0 5px;font-size:16px}.record .meta{color:var(--muted);font-size:12px;line-height:1.6;white-space:pre-wrap}.record .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.record .photos img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:9px 0 0}
+footer{max-width:760px;margin:auto;padding:4px 18px 28px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:600px){main{padding:22px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SITE CAM</div><p>工程智慧相機・現場影像與施工紀錄</p></header>
+<main>
+<section class="card">
+<h2>新增現場紀錄</h2>
+<label for="project">工程名稱</label><input id="project" placeholder="例如：A棟浴室防水工程">
+<label for="location">施工位置／樓層</label><input id="location" placeholder="例如：6F－B戶浴室">
+<label for="category">紀錄項目</label><input id="category" placeholder="例如：防水底塗、管線配置、查驗">
+<label for="note">現場備註</label><textarea id="note" placeholder="輸入施工狀況、尺寸或待改善事項"></textarea>
+<label for="photos">現場照片（可選多張）</label><input id="photos" type="file" accept="image/*" capture="environment" multiple>
+<div id="preview" class="preview-grid"></div>
+<div class="actions"><button id="save">儲存紀錄</button><button class="alt" id="export">匯出備份</button><label class="file-label alt" for="import" style="margin:0">匯入備份</label><input id="import" type="file" accept="application/json" hidden></div>
+<p class="hint">照片會縮小後儲存在這台裝置的瀏覽器。請定期匯出備份。</p>
+</section>
+<section class="card"><h2>現場紀錄</h2><div id="records"><p class="empty">目前尚無紀錄。</p></div></section>
+</main>
+<footer>第一版資料保存在目前裝置，不會自動同步到其他手機或雲端。</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sitecam_records_v1';
+let selectedPhotos=[];
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function saveAll(rows){try{localStorage.setItem(KEY,JSON.stringify(rows));return true}catch(e){alert('儲存空間不足。請減少照片數量，或先匯出備份後再試。');return false}}
+function shrink(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const scale=Math.min(1,1500/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.72))};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('照片讀取失敗'))};img.src=url})}
+$('photos').addEventListener('change',async e=>{selectedPhotos=[];$('preview').innerHTML='';for(const file of [...e.target.files]){try{const data=await shrink(file);selectedPhotos.push(data);const im=document.createElement('img');im.src=data;im.alt='照片預覽';$('preview').append(im)}catch(err){alert(err.message)}}});
+$('save').addEventListener('click',()=>{const project=$('project').value.trim();if(!project&&!selectedPhotos.length){alert('請輸入工程名稱或選擇至少一張照片。');return}const rows=read();rows.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),createdAt:new Date().toISOString(),project,location:$('location').value.trim(),category:$('category').value.trim(),note:$('note').value.trim(),photos:selectedPhotos});if(!saveAll(rows))return;['project','location','category','note','photos'].forEach(id=>$(id).value='');selectedPhotos=[];$('preview').innerHTML='';render();alert('已儲存這筆現場紀錄。')});
+function render(){const rows=read().slice().reverse();$('records').innerHTML='';if(!rows.length){$('records').innerHTML='<p class="empty">目前尚無紀錄。</p>';return}for(const r of rows){const box=document.createElement('article');box.className='record';const h=document.createElement('h3');h.textContent=r.project||'未命名工程';const meta=document.createElement('div');meta.className='meta';const date=r.createdAt?new Date(r.createdAt).toLocaleString('zh-TW'):'日期未記錄';meta.textContent=[date,r.location,r.category,r.note].filter(Boolean).join('\n');box.append(h,meta);if(r.photos?.length){const grid=document.createElement('div');grid.className='photos';r.photos.forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='工程現場照片';grid.append(im)});box.append(grid)}const del=document.createElement('button');del.className='del';del.textContent='刪除此筆';del.style.marginTop='10px';del.addEventListener('click',()=>{if(confirm('確定刪除這筆紀錄？')){saveAll(read().filter(x=>x.id!==r.id));render()}});box.append(del);$('records').append(box)}}
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(read(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='site-cam-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('import').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed))throw new Error();const current=read(),ids=new Set(current.map(x=>x.id));const merged=[...current,...parsed.filter(x=>x&&x.id&&!ids.has(x.id))];if(saveAll(merged)){render();alert('備份匯入完成。')}}catch{alert('無法讀取此備份檔，請確認檔案格式。')}e.target.value=''});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http:')===false)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>
