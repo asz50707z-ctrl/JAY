@@ -38,10 +38,11 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 <section class="card no-print">
 <h2>雲端備份／跨裝置同步</h2>
 <div id="cloudStatus" class="status warn">尚未設定雲端服務。先在 Supabase 建立免費專案，再填入連線資訊。</div>
+<label for="cloudEmail">登入 Email（跨裝置請使用同一個 Email）</label><input id="cloudEmail" type="email" placeholder="name@example.com">
 <label for="sbUrl">Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxxxxxx.supabase.co">
 <label for="sbKey">Supabase anon / publishable key</label><input id="sbKey" placeholder="公開 anon key（不要填 service_role secret）">
-<div class="actions"><button id="cloudSave" class="alt">儲存連線設定</button><button id="cloudLogin">啟用匿名雲端帳號</button><button id="cloudUpload">上傳／同步備份</button><button id="cloudDownload" class="alt">下載雲端資料</button></div>
-<p class="hint">雲端功能需要你自己的 Supabase 專案與資料表。此版本使用匿名帳號識別資料擁有者；同一個匿名帳號需在各裝置登入相同帳號才能共享資料。清除瀏覽器資料可能使匿名登入身分遺失，正式多人/跨裝置使用建議改用 Email 登入。</p>
+<div class="actions"><button id="cloudSave" class="alt">儲存連線設定</button><button id="cloudLogin">寄送 Email 登入連結</button><button id="cloudUpload">上傳／同步備份</button><button id="cloudDownload" class="alt">下載雲端資料</button></div>
+<p class="hint">雲端功能需要你自己的 Supabase 專案與資料表。使用 Email Magic Link 登入；在每台裝置使用同一個 Email，即可存取同一帳號的雲端紀錄。</p>
 </section>
 
 <section class="card no-print">
@@ -57,6 +58,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="editor" hidden class="no-print" style="position:fixed;inset:0;z-index:20;background:#071018;padding:12px;overflow:auto">
+<div style="max-width:850px;margin:auto"><div class="actions"><button class="alt" onclick="closeEditor()">取消</button><button id="savePhoto">套用標註</button></div><div class="toolbar"><button data-tool="pen" class="active">畫線</button><button data-tool="arrow">箭頭</button><button data-tool="text">文字</button><input id="ink" type="color" value="#ff3b30" style="width:54px;padding:3px"></div><canvas id="editCanvas"></canvas><div class="actions"><button id="undoPhoto" class="alt">還原原圖</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id), KEY='sitecam_records_v1', PROJECTS='sitecam_projects_v1', CLOUD='sitecam_supabase_v1';
 let selectedPhotos=[],gps=null,supabase=null,cloudUser=null,editIndex=-1,editImage=null,editTool='pen',editCtx=null,editBase=null;
@@ -99,12 +102,10 @@ function cloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD)||'{}')}
 function setCloudStatus(s,warn=false){$('cloudStatus').textContent=s;$('cloudStatus').className='status'+(warn?' warn':'')}
 function initCloud(){const c=cloudConfig();$('sbUrl').value=c.url||'';$('sbKey').value=c.key||'';if(c.url&&c.key&&window.supabase){supabase=window.supabase.createClient(c.url,c.key);setCloudStatus('雲端連線設定已載入。請啟用匿名帳號或登入後同步。')}else setCloudStatus('尚未設定雲端服務。',true)}
 $('cloudSave').onclick=()=>{const url=$('sbUrl').value.trim(),key=$('sbKey').value.trim();if(!url.startsWith('https://')||!key){alert('請輸入正確的 Supabase URL 與 anon/publishable key');return}localStorage.setItem(CLOUD,JSON.stringify({url,key}));initCloud()};
-$('cloudLogin').onclick=async()=>{if(!supabase){alert('請先填入並儲存 Supabase 連線設定');return}const {data,error}=await supabase.auth.signInAnonymously();if(error){setCloudStatus('登入失敗：'+error.message,true);return}cloudUser=data.user;setCloudStatus('雲端匿名帳號已啟用。此裝置已登入。')};
+$('cloudLogin').onclick=async()=>{if(!supabase){alert('請先填入並儲存 Supabase 連線設定');return}const email=$('cloudEmail').value.trim();if(!email){alert('請先輸入 Email');return}const {data,error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error){setCloudStatus('登入失敗：'+error.message,true);return}cloudUser=data.user;setCloudStatus('登入連結已寄出，請開啟 Email 完成登入。')};
 $('cloudUpload').onclick=async()=>{if(!supabase){alert('請先設定 Supabase');return}if(!cloudUser){const {data}=await supabase.auth.getUser();cloudUser=data.user}if(!cloudUser){alert('請先按「啟用匿名雲端帳號」');return}const rows=read().map(r=>({...r,user_id:cloudUser.id}));const {error}=await supabase.from('sitecam_records').upsert(rows,{onConflict:'id'});if(error){setCloudStatus('上傳失敗：'+error.message,true);return}setCloudStatus('已上傳 '+rows.length+' 筆紀錄至雲端。')};
 $('cloudDownload').onclick=async()=>{if(!supabase){alert('請先設定 Supabase');return}const {data:auth}=await supabase.auth.getUser();if(!auth.user){alert('請先啟用雲端帳號');return}const {data,error}=await supabase.from('sitecam_records').select('id,createdAt,project,category,location,note,gps,photos').eq('user_id',auth.user.id);if(error){setCloudStatus('下載失敗：'+error.message,true);return}const current=read(),map=new Map(current.map(x=>[x.id,x]));(data||[]).forEach(x=>map.set(x.id,x));if(write([...map.values()])){render();setCloudStatus('已合併下載 '+(data||[]).length+' 筆雲端紀錄。')}};
 initCloud();render();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-<div id="editor" hidden class="no-print" style="position:fixed;inset:0;z-index:20;background:#071018;padding:12px;overflow:auto">
-<div style="max-width:850px;margin:auto"><div class="actions"><button class="alt" onclick="closeEditor()">取消</button><button id="savePhoto">套用標註</button></div><div class="toolbar"><button data-tool="pen" class="active">畫線</button><button data-tool="arrow">箭頭</button><button data-tool="text">文字</button><input id="ink" type="color" value="#ff3b30" style="width:54px;padding:3px"></div><canvas id="editCanvas"></canvas><div class="actions"><button id="undoPhoto" class="alt">還原原圖</button></div></div></div>
 </body></html>
