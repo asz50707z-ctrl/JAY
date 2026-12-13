@@ -1,0 +1,20 @@
+{
+  "name": "SITE CAM 工程智慧相機",
+  "short_name": "SITE CAM",
+  "description": "工程現場拍照與施工紀錄",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e171f",
+  "theme_color": "#14212b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
